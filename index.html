@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровой двойник 3D трубы | Ингибиторы коррозии</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Левая панель -->
+        <div class="left-panel">
+            <h1>Характеристики</h1>
+            <div class="tabs">
+                <button class="tab-button active" data-tab="temperature">Температура</button>
+                <button class="tab-button" data-tab="concentration">Концентрация</button>
+                <button class="tab-button" data-tab="flow-rate">Скорость потока</button>
+            </div>
+
+            <div class="tab-content active" id="temperature-tab">
+                <div class="scale-control">
+                    <label>Температура: <span id="temp-value">25</span>°C</label>
+                    <input type="range" id="temperature-slider" min="-50" max="100" value="25" step="1">
+                    <div class="scale-markers">
+                        <span>-50</span>
+                        <span>0</span>
+                        <span>50</span>
+                        <span>100</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="concentration-tab">
+                <div class="scale-control">
+                    <label>Концентрация: <span id="conc-value">22.5</span> ppm</label>
+                    <input type="range" id="concentration-slider" min="0" max="45" value="22.5" step="0.5">
+                    <div class="scale-markers">
+                        <span>0</span>
+                        <span>15</span>
+                        <span>30</span>
+                        <span>45</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="flow-rate-tab">
+                <div class="scale-control">
+                    <label>Скорость потока: <span id="flow-value">2.25</span> Л/ч</label>
+                    <input type="range" id="flow-slider" min="0" max="4.5" value="2.25" step="0.1">
+                    <div class="scale-markers">
+                        <span>0</span>
+                        <span>1.5</span>
+                        <span>3</span>
+                        <span>4.5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Центральная панель -->
+        <div class="center-panel">
+            <div id="canvas-container"></div>
+            <div class="corrosion-indicator">
+                <div class="indicator-label">Уровень коррозии:</div>
+                <div class="indicator-bar">
+                    <div class="indicator-fill" id="corrosion-fill"></div>
+                </div>
+                <div class="indicator-value" id="corrosion-value">0%</div>
+            </div>
+        </div>
+
+        <!-- Правая панель -->
+        <div class="right-panel">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="description">Описание</button>
+                <button class="tab-button" data-tab="recommendations">Рекомендации</button>
+            </div>
+
+            <div class="tab-content active" id="description-tab">
+                <!-- Динамическое содержимое будет добавлено через JavaScript -->
+            </div>
+
+            <div class="tab-content" id="recommendations-tab">
+                <h2>Рекомендации по применению</h2>
+                <div class="content-text">
+                    <h3>Выбор ингибитора</h3>
+                    <ul>
+                        <li>Учитывайте состав перекачиваемой среды (нефть, газ, вода, их смеси)</li>
+                        <li>Обращайте внимание на температуру и давление в системе</li>
+                        <li>Учитывайте скорость потока и режим течения (ламинарный/турбулентный)</li>
+                        <li>Проводите предварительные испытания совместимости с материалами системы</li>
+                        <li>Учитывайте экологические требования и безопасность применения</li>
+                    </ul>
+
+                    <h3>Оптимальные условия применения</h3>
+                    <ul>
+                        <li><strong>Температура:</strong> 20-50°C — оптимальный диапазон для большинства ингибиторов. При температурах ниже 10°C возможно застывание, выше 60°C — деструкция.</li>
+                        <li><strong>Концентрация:</strong> 30-50 ppm — эффективная концентрация для большинства систем. Недостаточная концентрация снижает защиту, избыточная может быть неэффективной и экономически нецелесообразной.</li>
+                        <li><strong>pH среды:</strong> 6.5-8.5 — оптимальный диапазон для большинства органических ингибиторов</li>
+                        <li><strong>Скорость потока:</strong> умеренная скорость предотвращает смывание защитной пленки, но слишком низкая может привести к осаждению</li>
+                        <li><strong>Касательное напряжение:</strong> 6-10 Па×10³ — нормальный рабочий диапазон</li>
+                    </ul>
+
+                    <h3>Мониторинг эффективности</h3>
+                    <ul>
+                        <li>Регулярно измеряйте скорость коррозии с помощью коррозионных пробок (coupons)</li>
+                        <li>Проводите визуальный осмотр внутренних поверхностей при остановках оборудования</li>
+                        <li>Анализируйте химический состав среды на наличие продуктов коррозии (ионы железа, сульфиды)</li>
+                        <li>Используйте электрохимические методы контроля (линейная поляризация, импедансная спектроскопия)</li>
+                        <li>Устанавливайте датчики коррозии для непрерывного мониторинга</li>
+                    </ul>
+
+                    <h3>Типичные проблемы и решения</h3>
+                    <ul>
+                        <li><strong>Низкая эффективность при низких температурах:</strong> используйте ингибиторы с улучшенной растворимостью при низких температурах или обеспечьте подогрев системы</li>
+                        <li><strong>Снижение эффективности при высоких температурах:</strong> применяйте термостабильные ингибиторы, рассчитанные на работу при повышенных температурах</li>
+                        <li><strong>Недостаточная концентрация:</strong> увеличьте дозировку или используйте более эффективный ингибитор с лучшими адсорбционными свойствами</li>
+                        <li><strong>Высокое касательное напряжение:</strong> используйте ингибиторы с высокой адгезией к поверхности, образующие прочные защитные пленки</li>
+                        <li><strong>Несовместимость с другими добавками:</strong> проверяйте совместимость ингибиторов с другими химическими реагентами в системе</li>
+                    </ul>
+
+                    <h3>Безопасность и экология</h3>
+                    <ul>
+                        <li>Соблюдайте требования безопасности при работе с химическими веществами</li>
+                        <li>Используйте средства индивидуальной защиты (перчатки, очки, спецодежда)</li>
+                        <li>Обеспечьте правильное хранение и транспортировку ингибиторов в соответствии с требованиями</li>
+                        <li>Следуйте инструкциям производителя по дозировке и применению</li>
+                        <li>Учитывайте экологические аспекты при выборе ингибиторов, отдавая предпочтение биоразлагаемым составам</li>
+                        <li>Правильно утилизируйте отработанные растворы и упаковку</li>
+                    </ul>
+
+                    <h3>Экономическая эффективность</h3>
+                    <ul>
+                        <li>Проводите анализ соотношения стоимость/эффективность различных ингибиторов</li>
+                        <li>Учитывайте не только стоимость самого ингибитора, но и затраты на его дозирование и мониторинг</li>
+                        <li>Рассчитывайте экономический эффект от предотвращения коррозии (снижение затрат на ремонт, увеличение срока службы оборудования)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
